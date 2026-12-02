@@ -3,18 +3,78 @@ import { ArrowRight } from 'lucide-react'
 import { partners, partnerTiers, type Partner, type PartnerTier } from '@/lib/partners'
 import { cn } from '@/lib/utils'
 
-// Bigger tiers get bigger tiles and fewer per row.
-const tierLayout: Record<PartnerTier, { grid: string; tile: string; logo: string; name: string }> = {
-  main: { grid: 'grid-cols-1', tile: 'h-40 sm:h-52', logo: 'max-h-24 sm:max-h-32 max-w-[70%]', name: 'text-3xl sm:text-4xl' },
+type Tier = (typeof partnerTiers)[number]
+
+// Bigger tiers get bigger tiles and fewer per row. The Main partner has its own card.
+const tierLayout: Record<Exclude<PartnerTier, 'main'>, { grid: string; tile: string; logo: string; name: string }> = {
   gold: { grid: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', tile: 'h-32', logo: 'max-h-16 max-w-[75%]', name: 'text-2xl' },
   silver: { grid: 'grid-cols-2 lg:grid-cols-4', tile: 'h-24', logo: 'max-h-12 max-w-[75%]', name: 'text-lg' },
   bronze: { grid: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6', tile: 'h-20', logo: 'max-h-8 max-w-[80%]', name: 'text-sm' },
 }
 
-function PartnerTile({ partner }: { partner: Partner }) {
-  const layout = tierLayout[partner.tier]
-  const content = (
-    <>
+const brandButton =
+  'inline-flex shrink-0 items-center gap-3 border border-brand bg-brand px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-transparent hover:text-brand'
+
+function PartnerLink({
+  partner,
+  className,
+  style,
+  children,
+}: {
+  partner: Partner
+  className?: string
+  style?: React.CSSProperties
+  children: React.ReactNode
+}) {
+  return partner.url ? (
+    <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.name} className={className} style={style}>
+      {children}
+    </a>
+  ) : (
+    <div className={className} style={style}>
+      {children}
+    </div>
+  )
+}
+
+// Dark card, like the Main partner package on /for-companies.
+function MainPartnerCard({ partner }: { partner: Partner }) {
+  return (
+    <PartnerLink partner={partner} className="block bg-foreground p-8 text-white sm:p-12">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <p className="font-display text-xs uppercase tracking-[0.35em] text-white/60">Main partner</p>
+        {partner.founding && (
+          <p className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-white/60">Founding partner</p>
+        )}
+      </div>
+      <div className="mt-8">
+        {partner.logo ? (
+          <div className="inline-flex bg-white p-6 sm:p-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={partner.logo} alt={partner.name} className="max-h-24 w-auto object-contain sm:max-h-32" />
+          </div>
+        ) : (
+          <p className="text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">{partner.name}</p>
+        )}
+      </div>
+    </PartnerLink>
+  )
+}
+
+function PartnerTile({ partner, tier }: { partner: Partner; tier: Tier }) {
+  const layout = tierLayout[partner.tier as Exclude<PartnerTier, 'main'>]
+
+  return (
+    <PartnerLink
+      partner={partner}
+      className={cn(
+        'relative flex items-center justify-center border border-border transition-colors',
+        partner.url && 'hover:border-brand',
+        layout.tile,
+      )}
+      // Same top border and tint as the package cards on /for-companies.
+      style={{ borderTop: `4px solid ${tier.color}`, background: `linear-gradient(${tier.medalTint}, var(--background) 60%)` }}
+    >
       {partner.logo ? (
         // Logos come in any aspect ratio, so a plain img with max sizes keeps them uncropped.
         // eslint-disable-next-line @next/next/no-img-element
@@ -23,73 +83,63 @@ function PartnerTile({ partner }: { partner: Partner }) {
         <span className={cn('px-4 text-center font-extrabold uppercase tracking-tight', layout.name)}>{partner.name}</span>
       )}
       {partner.founding && (
-        <span className="absolute top-2 left-2 font-display text-[0.55rem] uppercase tracking-[0.2em] text-brand">
+        <span className="absolute top-3 left-3 font-display text-[0.55rem] uppercase tracking-[0.2em] text-brand">
           Founding partner
         </span>
       )}
-    </>
-  )
-  const tileClass = cn(
-    'relative flex items-center justify-center border border-border bg-background transition-colors',
-    layout.tile,
-  )
-
-  return partner.url ? (
-    <a
-      href={partner.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={partner.name}
-      className={cn(tileClass, 'hover:border-brand')}
-    >
-      {content}
-    </a>
-  ) : (
-    <div className={tileClass}>{content}</div>
+    </PartnerLink>
   )
 }
 
 export function PartnersSection() {
   const groups = partnerTiers
-    .map((t) => ({ ...t, members: partners.filter((p) => p.tier === t.id) }))
+    .map((t) => ({ tier: t, members: partners.filter((p) => p.tier === t.id) }))
     .filter((g) => g.members.length > 0)
 
   return (
-    <section id="partners" className="bg-muted py-24 lg:py-32">
+    <section id="partners" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {groups.length > 0 ? (
           <>
-            <div className="flex flex-col gap-12">
-              {groups.map((g) => (
-                <div key={g.id}>
-                  <h3 className="flex items-center gap-3 font-display text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                    <span aria-hidden="true" className="size-2.5 rotate-45" style={{ backgroundColor: g.color }} />
-                    {g.id === 'main' || g.members.length > 1 ? g.label : g.label.replace(/s$/, '')}
-                  </h3>
-                  <ul className={cn('mt-5 grid gap-4', tierLayout[g.id].grid)}>
-                    {g.members.map((p) => (
-                      <li key={p.name}>
-                        <PartnerTile partner={p} />
-                      </li>
+            <div className="flex flex-col gap-16">
+              {groups.map(({ tier, members }) =>
+                tier.id === 'main' ? (
+                  <div key={tier.id} className="flex flex-col gap-4">
+                    {members.map((p) => (
+                      <MainPartnerCard key={p.name} partner={p} />
                     ))}
-                  </ul>
-                </div>
-              ))}
+                  </div>
+                ) : (
+                  <div key={tier.id}>
+                    <span aria-hidden="true" className="block h-1 w-12" style={{ backgroundColor: tier.color }} />
+                    <h3
+                      className="mt-4 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl"
+                      style={{ color: tier.medalText }}
+                    >
+                      {members.length > 1 ? tier.label : tier.label.replace(/s$/, '')}
+                    </h3>
+                    <ul className={cn('mt-6 grid gap-4', tierLayout[tier.id as Exclude<PartnerTier, 'main'>].grid)}>
+                      {members.map((p) => (
+                        <li key={p.name}>
+                          <PartnerTile partner={p} tier={tier} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+              )}
             </div>
 
-            <p className="mt-12 text-sm text-muted-foreground">
-              Want to build with us?{' '}
-              <Link
-                href="/for-companies#partnership"
-                className="font-semibold text-brand underline-offset-4 hover:underline"
-              >
-                See our partnership packages
+            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-l-2 border-brand pl-6 sm:flex-row sm:items-center">
+              <p className="max-w-xl text-lg font-semibold">Your logo could be here. Partnerships start at 500 €.</p>
+              <Link href="/for-companies#partnership" className={brandButton}>
+                See partnership packages
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              .
-            </p>
+            </div>
           </>
         ) : (
-          <div className="flex flex-col items-start justify-between gap-8 border border-dashed border-foreground/25 p-8 sm:p-12 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-8 border-l-2 border-brand pl-6 lg:flex-row lg:items-center">
             <div>
               <p className="font-display text-xs uppercase tracking-[0.3em] text-brand">First season</p>
               <p className="mt-4 max-w-2xl text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
@@ -100,10 +150,7 @@ export function PartnersSection() {
                 as our partnership continues.
               </p>
             </div>
-            <Link
-              href="/for-companies"
-              className="inline-flex shrink-0 items-center gap-3 border border-brand bg-brand px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-transparent hover:text-brand"
-            >
+            <Link href="/for-companies" className={brandButton}>
               Become a partner
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
