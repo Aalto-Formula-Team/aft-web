@@ -12,7 +12,7 @@ export type Partner = {
 }
 
 /**
- * Current partners, shown on the home page grouped by tier.
+ * Current partners, shown on the /partners page grouped by tier.
  * Order within a tier is the order here. Tiers with nobody in them are hidden,
  * and with an empty list the section invites companies to become the first partner.
  *

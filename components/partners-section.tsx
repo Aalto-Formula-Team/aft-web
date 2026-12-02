@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { SectionHeading } from '@/components/section-heading'
 import { partners, partnerTiers, type Partner, type PartnerTier } from '@/lib/partners'
 import { cn } from '@/lib/utils'
 
@@ -56,20 +55,11 @@ export function PartnersSection() {
     .filter((g) => g.members.length > 0)
 
   return (
-    <section id="partners" className="scroll-mt-20 bg-muted py-24 lg:py-32">
+    <section id="partners" className="bg-muted py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-end">
-          <SectionHeading eyebrow="04 — Our Partners" title="Built with our partners." />
-          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            {groups.length > 0
-              ? 'Our car is made possible by the companies that back us with funding, parts, materials and know-how. Thank you.'
-              : 'Our car will be made possible by the companies that back us with funding, parts, materials and know-how. Our first partners will be listed here.'}
-          </p>
-        </div>
-
         {groups.length > 0 ? (
           <>
-            <div className="mt-16 flex flex-col gap-12">
+            <div className="flex flex-col gap-12">
               {groups.map((g) => (
                 <div key={g.id}>
                   <h3 className="flex items-center gap-3 font-display text-xs uppercase tracking-[0.3em] text-muted-foreground">
@@ -99,7 +89,7 @@ export function PartnersSection() {
             </p>
           </>
         ) : (
-          <div className="mt-16 flex flex-col items-start justify-between gap-8 border border-dashed border-foreground/25 p-8 sm:p-12 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-8 border border-dashed border-foreground/25 p-8 sm:p-12 lg:flex-row lg:items-center">
             <div>
               <p className="font-display text-xs uppercase tracking-[0.3em] text-brand">First season</p>
               <p className="mt-4 max-w-2xl text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">

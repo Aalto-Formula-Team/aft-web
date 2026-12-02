@@ -32,7 +32,7 @@ export function SiteHeader() {
           <AftLogo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 xl:flex 2xl:gap-10">
           {navLinks.map((link) => {
             const active = isActive(link.href)
             return (
@@ -69,7 +69,7 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center text-white lg:hidden"
+            className="inline-flex size-10 items-center justify-center text-white xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -81,7 +81,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/15 bg-brand px-6 pb-6 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/15 bg-brand px-6 pb-6 xl:hidden">
           <ul className="flex flex-col">
             {navLinks.map((link) => (
               <li key={link.href}>

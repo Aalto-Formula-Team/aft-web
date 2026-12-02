@@ -3,7 +3,6 @@ import { HeroSection } from '@/components/hero-section'
 import { AboutSection } from '@/components/about-section'
 import { FormulaStudentSection } from '@/components/formula-student-section'
 import { RoadmapSection } from '@/components/roadmap-section'
-import { PartnersSection } from '@/components/partners-section'
 import { SiteFooter } from '@/components/site-footer'
 
 export default function Page() {
@@ -15,7 +14,6 @@ export default function Page() {
         <AboutSection />
         <FormulaStudentSection />
         <RoadmapSection />
-        <PartnersSection />
       </main>
       <SiteFooter />
     </>
