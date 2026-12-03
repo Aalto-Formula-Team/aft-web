@@ -2,9 +2,29 @@ import Link from 'next/link'
 import { AftLogo } from '@/components/aft-logo'
 import { navLinks } from '@/lib/site'
 
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={className} aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.25" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <rect x="3" y="9" width="4" height="12" />
+      <circle cx="5" cy="4.75" r="2.25" />
+      <path d="M10 9h3.8v1.7h.05C14.4 9.7 15.7 8.7 17.7 8.7c4 0 4.3 2.6 4.3 6V21h-4v-5.6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H10z" />
+    </svg>
+  )
+}
+
 const socials = [
-  { label: 'Instagram', short: 'IG', href: 'https://www.instagram.com/aaltoformulateam/' },
-  { label: 'LinkedIn', short: 'IN', href: 'https://www.linkedin.com/company/aaltoformulateam' },
+  { label: 'Instagram', icon: InstagramIcon, href: 'https://www.instagram.com/aaltoformulateam/' },
+  { label: 'LinkedIn', icon: LinkedInIcon, href: 'https://www.linkedin.com/company/aaltoformulateam' },
 ]
 
 export function SiteFooter() {
@@ -41,9 +61,9 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex size-11 items-center justify-center border border-white/30 font-display text-xs transition-colors hover:border-white hover:bg-white hover:text-brand"
+                  className="flex size-11 items-center justify-center border border-white/30 transition-colors hover:border-white hover:bg-white hover:text-brand"
                 >
-                  {s.short}
+                  <s.icon className="size-5" />
                 </a>
               </li>
             ))}
