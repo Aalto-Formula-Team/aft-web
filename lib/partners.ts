@@ -19,7 +19,10 @@ export type Partner = {
  * Example:
  * { name: 'Acme Oy', tier: 'gold', logo: '/partners/acme.svg', url: 'https://acme.fi', founding: true },
  */
-export const partners: Partner[] = []
+export const partners: Partner[] = [
+  // TODO: swap for an SVG logo when we get one.
+  { name: 'Henkel', tier: 'gold', logo: '/partners/henkel.png', founding: true },
+]
 
 // Same medal colours as the partnership package cards on /for-companies.
 // The Main partner gets a dark card instead, so only its gold accent is used.
