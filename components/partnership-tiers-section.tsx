@@ -88,7 +88,7 @@ const mainBenefits = [
   'We include your name in all our communications next to the team name: “Aalto Formula Team powered by <your company>”',
   'Your logo appears everywhere together with the AFT logo',
   'Name and logo at the top of our website',
-  'Logo on car: first pick of the spots you want, up to 2 spots',
+  'Logo on car: first pick of the spots you want',
   'Unlimited recruiting',
   'Invitation to speak at our car reveal event and organise other events',
   'Team merch: T-shirts, hoodies and jackets with a large logo in the centre of the back and a smaller one on the front, caps with your logo on the front, all next to the team logo',
