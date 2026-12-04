@@ -44,6 +44,7 @@ export const events: TeamEvent[] = [
     time: '12:00–14:00',
     type: 'AFT On The Grid',
     location: 'Design Factory, Puumiehenkuja 5A, Espoo',
+    image: '/images/events/ossi-oikarinen.jpg',
     description:
       'Formula 1 engineer Ossi Oikarinen shared what it takes to build a career on the engineering side of professional motorsport.',
     article: [
