@@ -93,15 +93,18 @@ function PartnerTile({ partner, tier }: { partner: Partner; tier: Tier }) {
   )
 }
 
-// Software partners are not ranked, so every tile is the same size with no medal colours.
+// Software partners are not ranked: every tile is the same size, styled like the tier tiles but in brand red.
+const softwareTileStyle = { borderTop: '4px solid var(--brand)', background: 'linear-gradient(#fdf2f3, var(--background) 60%)' }
+
 function SoftwareTile({ partner }: { partner: Partner }) {
   return (
     <PartnerLink
       partner={partner}
       className={cn(
-        'flex h-24 items-center justify-center border border-border bg-background transition-colors',
+        'flex h-24 items-center justify-center border border-border transition-colors',
         partner.url && 'hover:border-brand',
       )}
+      style={softwareTileStyle}
     >
       {partner.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -153,11 +156,10 @@ export function PartnersSection() {
               )}
               {software.length > 0 && (
                 <div>
-                  <span aria-hidden="true" className="block h-1 w-12 bg-foreground" />
-                  <h3 className="mt-4 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
+                  <span aria-hidden="true" className="block h-1 w-12 bg-brand" />
+                  <h3 className="mt-4 text-2xl font-extrabold uppercase tracking-tight text-brand sm:text-3xl">
                     {software.length > 1 ? 'Software partners' : 'Software partner'}
                   </h3>
-                  <p className="mt-2 text-muted-foreground">The tools we design and build with.</p>
                   <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
                     {software.map((p) => (
                       <li key={p.name}>
