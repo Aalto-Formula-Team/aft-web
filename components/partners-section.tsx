@@ -70,6 +70,8 @@ function PartnerTile({ partner, tier }: { partner: Partner; tier: Tier }) {
       className={cn(
         'relative flex items-center justify-center border border-border transition-colors',
         partner.url && 'hover:border-brand',
+        // Room for the Founding partner badge so it never overlaps the logo.
+        partner.founding && 'pt-6',
         layout.tile,
       )}
       // Same top border and tint as the package cards on /for-companies.
