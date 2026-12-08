@@ -10,7 +10,7 @@ export function AboutSection() {
             eyebrow="01 — Who We Are"
             title={
               <>
-                Engineers, designers and business minds. <span className="block text-brand">One car.</span>
+                Engineers, designers and business minds. <span className="block text-brand">One team.</span>
               </>
             }
           />
