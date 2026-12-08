@@ -44,8 +44,8 @@ export function AboutSection() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden bg-muted">
             <Image
-              src="/images/emma-kimilainen.jpg"
-              alt="Racing driver Emma Kimiläinen speaking on stage"
+              src="/images/team.jpg"
+              alt="The Aalto Formula Team"
               fill
               sizes="(min-width: 640px) 50vw, 100vw"
               className="object-cover"
