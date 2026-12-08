@@ -2,27 +2,35 @@ export type PartnerTier = 'main' | 'gold' | 'silver' | 'bronze'
 
 export type Partner = {
   name: string
-  tier: PartnerTier
+  /** Cash and parts partners only. Software partners have no tier. */
+  tier?: PartnerTier
+  /**
+   * 'software' puts the partner in the separate Software partners group, with equal-size logos and no tier.
+   * The value of software is hard to compare with cash and parts, so we don't rank it.
+   */
+  kind?: 'software'
   /** Path under /public, e.g. '/partners/acme.svg'. Without it the name is shown instead. */
   logo?: string
   /** The partner's own website. */
   url?: string
-  /** Joined at Silver or above in our first season (2026-27). */
+  /** Joined at Silver or above in our first season (2026-27). Tier-based, so not used for software partners. */
   founding?: boolean
 }
 
 /**
- * Current partners, shown on the /partners page grouped by tier.
- * Order within a tier is the order here. Tiers with nobody in them are hidden,
+ * Current partners, shown on the /partners page: cash and parts partners grouped by tier,
+ * then software partners (kind: 'software') in their own group without tiers.
+ * Order within a group is the order here. Groups with nobody in them are hidden,
  * and with an empty list the section invites companies to become the first partner.
  *
  * Example:
  * { name: 'Acme Oy', tier: 'gold', logo: '/partners/acme.svg', url: 'https://acme.fi', founding: true },
+ * { name: 'Toolsoft', kind: 'software', logo: '/partners/toolsoft.svg', url: 'https://toolsoft.com' },
  */
 export const partners: Partner[] = [
   // TODO: swap for an SVG logo when we get one.
   { name: 'Henkel', tier: 'gold', logo: '/partners/henkel.png', url: 'https://www.henkel.com', founding: true },
-  { name: 'PTC', tier: 'silver', logo: '/partners/ptc.png', url: 'https://www.ptc.com', founding: true },
+  { name: 'PTC', kind: 'software', logo: '/partners/ptc.png', url: 'https://www.ptc.com' },
 ]
 
 // Same medal colours as the partnership package cards on /for-companies.

@@ -93,15 +93,36 @@ function PartnerTile({ partner, tier }: { partner: Partner; tier: Tier }) {
   )
 }
 
+// Software partners are not ranked, so every tile is the same size with no medal colours.
+function SoftwareTile({ partner }: { partner: Partner }) {
+  return (
+    <PartnerLink
+      partner={partner}
+      className={cn(
+        'flex h-24 items-center justify-center border border-border bg-background transition-colors',
+        partner.url && 'hover:border-brand',
+      )}
+    >
+      {partner.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={partner.logo} alt={partner.name} className="max-h-12 w-auto max-w-[75%] object-contain" />
+      ) : (
+        <span className="px-4 text-center text-lg font-extrabold uppercase tracking-tight">{partner.name}</span>
+      )}
+    </PartnerLink>
+  )
+}
+
 export function PartnersSection() {
   const groups = partnerTiers
     .map((t) => ({ tier: t, members: partners.filter((p) => p.tier === t.id) }))
     .filter((g) => g.members.length > 0)
+  const software = partners.filter((p) => p.kind === 'software')
 
   return (
     <section id="partners" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {groups.length > 0 ? (
+        {groups.length > 0 || software.length > 0 ? (
           <>
             <div className="flex flex-col gap-16">
               {groups.map(({ tier, members }) =>
@@ -129,6 +150,22 @@ export function PartnersSection() {
                     </ul>
                   </div>
                 ),
+              )}
+              {software.length > 0 && (
+                <div>
+                  <span aria-hidden="true" className="block h-1 w-12 bg-foreground" />
+                  <h3 className="mt-4 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
+                    {software.length > 1 ? 'Software partners' : 'Software partner'}
+                  </h3>
+                  <p className="mt-2 text-muted-foreground">The tools we design and build with.</p>
+                  <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    {software.map((p) => (
+                      <li key={p.name}>
+                        <SoftwareTile partner={p} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
 
