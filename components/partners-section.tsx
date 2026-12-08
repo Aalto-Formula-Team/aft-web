@@ -101,8 +101,9 @@ function SoftwareTile({ partner }: { partner: Partner }) {
     <PartnerLink
       partner={partner}
       className={cn(
-        'flex h-24 items-center justify-center border border-border transition-colors',
+        'relative flex h-24 items-center justify-center border border-border transition-colors',
         partner.url && 'hover:border-brand',
+        partner.founding && 'pt-6',
       )}
       style={softwareTileStyle}
     >
@@ -111,6 +112,11 @@ function SoftwareTile({ partner }: { partner: Partner }) {
         <img src={partner.logo} alt={partner.name} className="max-h-12 w-auto max-w-[75%] object-contain" />
       ) : (
         <span className="px-4 text-center text-lg font-extrabold uppercase tracking-tight">{partner.name}</span>
+      )}
+      {partner.founding && (
+        <span className="absolute top-3 left-3 font-display text-[0.55rem] uppercase tracking-[0.2em] text-brand">
+          Founding partner
+        </span>
       )}
     </PartnerLink>
   )

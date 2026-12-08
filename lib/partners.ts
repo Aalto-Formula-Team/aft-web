@@ -13,7 +13,7 @@ export type Partner = {
   logo?: string
   /** The partner's own website. */
   url?: string
-  /** Joined at Silver or above in our first season (2026-27). Tier-based, so not used for software partners. */
+  /** Joined in our first season (2026-27): at Silver or above, or as a software partner. */
   founding?: boolean
 }
 
@@ -30,7 +30,7 @@ export type Partner = {
 export const partners: Partner[] = [
   // TODO: swap for an SVG logo when we get one.
   { name: 'Henkel', tier: 'gold', logo: '/partners/henkel.png', url: 'https://www.henkel.com', founding: true },
-  { name: 'PTC', kind: 'software', logo: '/partners/ptc.png', url: 'https://www.ptc.com' },
+  { name: 'PTC', kind: 'software', logo: '/partners/ptc.png', url: 'https://www.ptc.com', founding: true },
 ]
 
 // Same medal colours as the partnership package cards on /for-companies.
