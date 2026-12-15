@@ -7,7 +7,7 @@ const points = [
   },
   {
     title: 'Students who start things',
-    body: 'Aaltoes, the student community that started Slush, began in 2009 because students saw a gap and filled it. Today Aalto produces about half of all Finnish university startups.',
+    body: 'Aaltoes, the student community that started Slush, began in 2009 because students saw a gap and filled it. Today Aalto produces about half of all Finnish university startups. We are part of the same ambitious and talented community.',
   },
   {
     title: "Today's team, tomorrow's colleagues",
