@@ -109,7 +109,7 @@ function SoftwareTile({ partner }: { partner: Partner }) {
     >
       {partner.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={partner.logo} alt={partner.name} className="max-h-12 w-auto max-w-[75%] object-contain" />
+        <img src={partner.logo} alt={partner.name} className="max-h-10 w-auto max-w-[75%] object-contain" />
       ) : (
         <span className="px-4 text-center text-lg font-extrabold uppercase tracking-tight">{partner.name}</span>
       )}

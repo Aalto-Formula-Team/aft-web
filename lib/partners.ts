@@ -31,6 +31,7 @@ export const partners: Partner[] = [
   // TODO: swap for an SVG logo when we get one.
   { name: 'Henkel', tier: 'gold', logo: '/partners/henkel.png', url: 'https://www.henkel.com', founding: true },
   { name: 'PTC', kind: 'software', logo: '/partners/ptc.png', url: 'https://www.ptc.com', founding: true },
+  { name: 'IPG Automotive', kind: 'software', logo: '/partners/ipg-automotive.svg', url: 'https://www.ipg-automotive.com', founding: true },
 ]
 
 // Same medal colours as the partnership package cards on /for-companies.
