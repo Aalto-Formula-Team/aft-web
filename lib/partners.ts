@@ -34,6 +34,7 @@ export const partners: Partner[] = [
   { name: 'NX Technologies', tier: 'silver', logo: '/partners/nx-technologies.png', url: 'https://nx-tech.com', founding: true },
   { name: 'PTC', kind: 'software', logo: '/partners/ptc.png', url: 'https://www.ptc.com', founding: true },
   { name: 'IPG Automotive', kind: 'software', logo: '/partners/ipg-automotive.svg', url: 'https://www.ipg-automotive.com', founding: true },
+  { name: 'Ansys', kind: 'software', logo: '/partners/ansys.svg', url: 'https://www.ansys.com', founding: true },
 ]
 
 // Same medal colours as the partnership package cards on /for-companies.
