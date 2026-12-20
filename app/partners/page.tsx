@@ -17,6 +17,7 @@ export default function PartnersPage() {
       <main>
         <PageHero
           eyebrow="Partners"
+          centered
           title="Built with our partners."
           intro={
             partners.length > 0

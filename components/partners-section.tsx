@@ -6,11 +6,29 @@ import { cn } from '@/lib/utils'
 type Tier = (typeof partnerTiers)[number]
 
 // Bigger tiers get bigger tiles and fewer per row. The Main partner has its own card.
-const tierLayout: Record<Exclude<PartnerTier, 'main'>, { grid: string; tile: string; logo: string; name: string }> = {
-  gold: { grid: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', tile: 'h-32', logo: 'max-h-16 max-w-[75%]', name: 'text-2xl' },
-  silver: { grid: 'grid-cols-2 lg:grid-cols-4', tile: 'h-24', logo: 'max-h-12 max-w-[75%]', name: 'text-lg' },
-  bronze: { grid: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6', tile: 'h-20', logo: 'max-h-8 max-w-[80%]', name: 'text-sm' },
+// Rows are centred flex rows, so the width per tile matches what a grid column with gap-4 would give.
+const tierLayout: Record<Exclude<PartnerTier, 'main'>, { item: string; tile: string; logo: string; name: string }> = {
+  gold: {
+    item: 'w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]',
+    tile: 'h-32',
+    logo: 'max-h-16 max-w-[75%]',
+    name: 'text-2xl',
+  },
+  silver: {
+    item: 'w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]',
+    tile: 'h-24',
+    logo: 'max-h-12 max-w-[75%]',
+    name: 'text-lg',
+  },
+  bronze: {
+    item: 'w-[calc((100%-1rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-5rem)/6)]',
+    tile: 'h-20',
+    logo: 'max-h-8 max-w-[80%]',
+    name: 'text-sm',
+  },
 }
+
+const softwareItem = 'w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]'
 
 const brandButton =
   'inline-flex shrink-0 items-center gap-3 border border-brand bg-brand px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-transparent hover:text-brand'
@@ -142,17 +160,17 @@ export function PartnersSection() {
                     ))}
                   </div>
                 ) : (
-                  <div key={tier.id}>
-                    <span aria-hidden="true" className="block h-1 w-12" style={{ backgroundColor: tier.color }} />
+                  <div key={tier.id} className="text-center">
+                    <span aria-hidden="true" className="mx-auto block h-1 w-12" style={{ backgroundColor: tier.color }} />
                     <h3
                       className="mt-4 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl"
                       style={{ color: tier.medalText }}
                     >
                       {members.length > 1 ? tier.label : tier.label.replace(/s$/, '')}
                     </h3>
-                    <ul className={cn('mt-6 grid gap-4', tierLayout[tier.id as Exclude<PartnerTier, 'main'>].grid)}>
+                    <ul className="mt-6 flex flex-wrap justify-center gap-4 text-left">
                       {members.map((p) => (
-                        <li key={p.name}>
+                        <li key={p.name} className={tierLayout[tier.id as Exclude<PartnerTier, 'main'>].item}>
                           <PartnerTile partner={p} tier={tier} />
                         </li>
                       ))}
@@ -161,14 +179,14 @@ export function PartnersSection() {
                 ),
               )}
               {software.length > 0 && (
-                <div>
-                  <span aria-hidden="true" className="block h-1 w-12 bg-brand" />
+                <div className="text-center">
+                  <span aria-hidden="true" className="mx-auto block h-1 w-12 bg-brand" />
                   <h3 className="mt-4 text-2xl font-extrabold uppercase tracking-tight text-brand sm:text-3xl">
                     {software.length > 1 ? 'Software partners' : 'Software partner'}
                   </h3>
-                  <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  <ul className="mt-6 flex flex-wrap justify-center gap-4 text-left">
                     {software.map((p) => (
-                      <li key={p.name}>
+                      <li key={p.name} className={softwareItem}>
                         <SoftwareTile partner={p} />
                       </li>
                     ))}
@@ -177,7 +195,8 @@ export function PartnersSection() {
               )}
             </div>
 
-            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-l-2 border-brand pl-6 sm:flex-row sm:items-center">
+            <div className="mt-16 flex flex-col items-center gap-6 text-center">
+              <span aria-hidden="true" className="block h-1 w-12 bg-brand" />
               <p className="max-w-xl text-lg font-semibold">Your logo could be here.</p>
               <Link href="/for-companies#partnership" className={brandButton}>
                 See partnership packages
