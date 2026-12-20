@@ -195,7 +195,7 @@ export function PartnersSection() {
               )}
             </div>
 
-            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-l-2 border-brand pl-6 sm:flex-row sm:items-center">
+            <div className="mt-16 flex flex-col items-start gap-4 border-l-2 border-brand pl-6 sm:flex-row sm:items-center sm:gap-8">
               <p className="max-w-xl text-lg font-semibold">Your logo could be here.</p>
               <Link href="/for-companies#partnership" className={brandButton}>
                 See partnership packages
