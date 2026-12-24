@@ -2,15 +2,16 @@ import Image from 'next/image'
 import { SectionHeading } from '@/components/section-heading'
 
 // Leads without a photo yet get a placeholder tile with their initials.
+// Four per row on desktop: electrical systems on the first row, mechanical on the second.
 const leads: { name: string; role: string; photo?: string }[] = [
   { name: 'Anssi Lampinen', role: 'Systems Lead', photo: '/images/leads/anssi-lampinen.jpg' },
   { name: 'Iaroslav Lazarev', role: 'Motors Lead', photo: '/images/leads/iaroslav-lazarev.jpg' },
   { name: 'Filippo Beschi', role: 'VCU Lead', photo: '/images/leads/filippo-beschi.jpg' },
+  // TODO: add his photo when we get it.
+  { name: 'Jakub Lukasiak', role: 'Battery Lead' },
   { name: 'Samuel Nygard', role: 'Chassis Lead', photo: '/images/leads/samuel-nygard.jpg' },
   { name: 'Jakub Rajtár', role: 'Aero Lead', photo: '/images/leads/jakub-rajtar.jpg' },
   { name: 'Alexander Aalto', role: 'Suspension Lead', photo: '/images/leads/alexander-aalto.jpg' },
-  // TODO: add his photo when we get it.
-  { name: 'Jakub Lukasiak', role: 'Battery Lead' },
 ]
 
 function initials(name: string) {
@@ -32,7 +33,7 @@ export function SubteamLeadsSection() {
           </p>
         </div>
 
-        <ul className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {leads.map((lead) => (
             <li key={lead.name} className="group flex flex-col border border-border bg-background">
               <div className="relative aspect-[4/5] overflow-hidden bg-muted">
@@ -41,7 +42,7 @@ export function SubteamLeadsSection() {
                     src={lead.photo}
                     alt={`Portrait of ${lead.name}`}
                     fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                    sizes="(min-width: 1024px) 20vw, 50vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
