@@ -21,8 +21,8 @@ export function AboutSection() {
               Formula Student car, and we want more people in Finland and at Aalto to know about the competition.
             </p>
             <p>
-              Our Board leads five sub-teams that work side by side. Three of them work on the car itself (chassis,
-              electrical and suspension), and two take care of partnerships and communication. Whether you study
+              The Board runs the team, including partnerships and communication, and our subteam leads run the design
+              work on the car&apos;s electrical and mechanical systems. Whether you study
               engineering, business or design, there&apos;s a place for you on the team.
             </p>
             <p>
