@@ -31,9 +31,9 @@ const subTeams = [
 
 export function TeamStructureSection() {
   return (
-    <section id="structure" className="scroll-mt-20 bg-background py-24 lg:py-32">
+    <section id="structure" className="scroll-mt-20 bg-muted py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <SectionHeading eyebrow="02 — Team Structure" title="How we are organized." />
+        <SectionHeading eyebrow="03 — Team Structure" title="How we are organized." />
 
         <div className="mt-16 border border-border">
           <div className="flex items-center gap-4 border-b border-border bg-brand p-8 text-white">
@@ -44,7 +44,7 @@ export function TeamStructureSection() {
             {subTeams.map((team, i) => (
               <li
                 key={team.name}
-                className="group flex flex-col gap-6 border-border p-8 transition-colors hover:bg-muted max-lg:border-b sm:odd:border-r lg:border-r lg:last:border-r-0"
+                className="group flex flex-col gap-6 border-border p-8 transition-colors hover:bg-background max-lg:border-b sm:odd:border-r lg:border-r lg:last:border-r-0"
               >
                 <span className="font-display text-sm text-brand">{String(i + 1).padStart(2, '0')}</span>
                 <div>
