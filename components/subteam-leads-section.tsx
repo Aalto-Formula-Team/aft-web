@@ -26,7 +26,7 @@ export function SubteamLeadsSection() {
     <section id="leads" className="scroll-mt-20 bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-end">
-          <SectionHeading eyebrow="02 — Subteam Leads" title="The engineers leading each system." />
+          <SectionHeading eyebrow="02 — Subteam Leads" title="The engineers leading each team." />
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
             Each part of the car has a lead who runs the design work in their area and keeps it in step with the
             rest of the car.
