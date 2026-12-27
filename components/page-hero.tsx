@@ -1,8 +1,9 @@
 import Image from 'next/image'
 
+// Same height on every page except Home: the min-height fits the longest title and intro, and the text sits in the middle.
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand pt-16 text-white lg:pt-20">
+    <section className="relative isolate flex min-h-[32rem] flex-col overflow-hidden bg-brand pt-16 text-white lg:min-h-[38rem] lg:pt-20">
       <Image
         src="/images/hero-car-lines.png"
         alt=""
@@ -16,7 +17,7 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: st
         className="absolute inset-0 -z-10 bg-gradient-to-r from-brand via-brand/80 to-transparent"
       />
 
-      <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-24 lg:px-10 lg:py-32">
         <p className="font-display text-xs uppercase tracking-[0.35em] text-white/75">{eyebrow}</p>
         <h1 className="mt-6 max-w-4xl text-balance text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
           {title}
